@@ -1,0 +1,10 @@
+# Unused legacy reveal media kept locally outside repo and deploys
+assets/brand-reveal-exact-white.mp4
+assets/reveal-poster-exact-white.png
+
+# Local artifacts & OS files
+.DS_Store
+Thumbs.db
+*.zip
+*.swp
+.netlify/

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NorthTrace Security, Data Handling &amp; Intake | Signal North</title>
+<meta name="description" content="Plain-English technical security and data-handling summary for NorthTrace Data Trust Sprints: read-only CSV/Excel exports, zero-egress client-hosted Docker, consent-gated AI, and verified purge logs.">
+<meta name="theme-color" content="#ffffff"><meta name="robots" content="index,follow">
+<link rel="canonical" href="https://www.signalnorthdata.com/northtrace/security/">
+<meta property="og:title" content="NorthTrace Security &amp; Data Handling | Signal North">
+<meta property="og:description" content="Read-only exports, zero-egress client-hosted Docker option, deterministic code math, consent-gated AI, owner-only permissions, and verified deletion.">
+<meta property="og:type" content="website"><meta property="og:image" content="https://www.signalnorthdata.com/og-northtrace.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://www.signalnorthdata.com/og-northtrace.png">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/fonts.css"><link rel="stylesheet" href="/styles.css"><script src="/script.js" defer></script>
+<style>
+.sec-hero{padding:56px 0 64px}
+.sec-hero h1{font-size:clamp(40px,4.6vw,64px);max-width:780px}
+.sec-hero p{margin-top:20px;max-width:680px;font-size:19px}
+.sec-card{border:1px solid var(--line);border-radius:var(--radius);padding:34px;background:var(--wash)}
+.sec-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:28px}
+.sec-box{border:1px solid var(--line);border-radius:12px;padding:26px;background:#fff}
+.sec-box h3{font-size:22px;margin-bottom:10px}
+.sec-box p,.sec-box li{font-size:15.5px;color:var(--muted)}
+.sec-box ul{margin-top:12px;display:grid;gap:8px}
+.sec-box li:before{content:"•";color:var(--blue);margin-right:8px;font-weight:700}
+.sec-code{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;font:13px/1.65 var(--mono);overflow-x:auto;color:var(--ink);margin-top:16px}
+@media (max-width:800px){.sec-grid-2{grid-template-columns:1fr}.sec-card{padding:24px}}
+</style></head><body><a class="skip" href="#main-content">Skip to content</a>
+<header class="site-header"><div class="container header-inner">
+<a class="wordmark" href="/" aria-label="Signal North home"><svg class="brand-mark" viewBox="0 0 30 34" aria-hidden="true"><path d="M15 2v30M1 17h28M6 8l18 18M24 8 6 26" opacity=".28"/><path class="solid" d="m15 2 6 21-6-4-6 4Z"/><path d="m15 31-6-8 6 4 6-4Z"/></svg>Signal North</a>
+<button class="menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false">Menu <span aria-hidden="true">+</span></button>
+<nav class="nav" id="site-navigation" aria-label="Main navigation">
+<a href="/#blueprint">The Blueprint</a><a href="/#engagements">Engagements</a><a href="/northtrace/security/" aria-current="page">Security</a><a href="/northtrace/">NorthTrace</a><a class="btn btn-primary" href="/northtrace/#engage">Let’s talk <span class="arrow" aria-hidden="true">↗</span></a>
+</nav></div></header><main id="main-content">
+<div class="container breadcrumb"><a href="/">Signal North</a><span aria-hidden="true">/</span><a href="/northtrace/">NorthTrace</a><span aria-hidden="true">/</span><span>Security &amp; Data Handling</span></div>
+
+<section class="sec-hero"><div class="container">
+<span class="eyebrow">IT, Security &amp; Legal Reference · M3</span>
+<h1>Built for cautious CFOs<br>and security teams.</h1>
+<p>Plain-English technical controls enforced in NorthTrace code today—covering read-only file scope, zero-egress client-hosted deployment, AI consent boundaries, and verified deletion. Forward this page directly to IT Security or Legal.</p>
+<div class="actions"><a class="btn btn-primary" href="/northtrace/#engage">Discuss security or a pilot <span class="arrow" aria-hidden="true">↗</span></a><a class="btn btn-secondary" href="/northtrace/sample-report/">View sample findings report ↗</a></div>
+</div></section>
+
+<section class="section"><div class="container">
+<div class="section-head"><div><span class="eyebrow">At a glance</span><h2>Six enforceable controls.</h2></div><p>Every control below is enforced in software—nothing aspirational or unbuilt.</p></div>
+<div class="sec-card"><div class="table-wrap"><table class="data-table" style="margin-top:0"><thead><tr><th scope="col">Security Question</th><th scope="col">How NorthTrace Enforces It</th></tr></thead><tbody>
+<tr><td>ERP / BI system access</td><td><strong>None required.</strong> Works exclusively on read-only CSV or Excel (<code>.xlsx</code>) exports. Never connects to or writes to production systems.</td></tr>
+<tr><td>Client-hosted / air-gapped option</td><td><strong>Turnkey Docker bundle</strong> (<code>compose.client-hosted.yaml</code>) runs on an internal-only Docker network (<code>internal: true</code>) with <strong>zero outbound internet egress</strong>.</td></tr>
+<tr><td>AI &amp; external model boundary</td><td><strong>Offline by default.</strong> External Claude API planning is blocked in code unless written consent (name, role, timestamp) is recorded; revocable at any time.</td></tr>
+<tr><td>Financial math integrity</td><td><strong>Deterministic Python code only.</strong> No LLM computes, rounds, or modifies any dollar total, record count, or replay trajectory.</td></tr>
+<tr><td>Workspace isolation</td><td>Stored outside Git with owner-only OS permissions (<code>0700</code> directories, <code>0600</code> files) on an encrypted host disk.</td></tr>
+<tr><td>Retention &amp; deletion</td><td><strong>90-day default retention</strong> (or shorter by request). <code>purge</code> deletes every workspace file, verifies deletion, and writes a redacted audit entry with zero client PII.</td></tr>
+</tbody></table></div></div>
+</div></section>
+
+<section class="section"><div class="container">
+<div class="section-head"><div><span class="eyebrow">AI &amp; data boundary</span><h2>Three planning modes.<br>Zero raw rows sent.</h2></div><p>Computation is always deterministic code. Even with written consent, raw exports never leave the host.</p></div>
+<div class="sec-card"><div class="table-wrap"><table class="data-table" style="margin-top:0"><thead><tr><th scope="col">Mode</th><th scope="col">Where It Runs</th><th scope="col">Leaves Host?</th><th scope="col">Written Consent?</th></tr></thead><tbody>
+<tr><td>offline (default)</td><td>Local deterministic Python code</td><td><span class="table-tag">No · zero network</span></td><td>Not required</td></tr>
+<tr><td>ollama (local model)</td><td>Local loopback / isolated container (<code>qwen3:4b</code>)</td><td><span class="table-tag">No · stays on host</span></td><td>Not required</td></tr>
+<tr><td>claude (opt-in only)</td><td>Anthropic Messages API</td><td>Aggregate counts only</td><td><strong>Enforced in code</strong></td></tr>
+</tbody></table></div>
+<div class="sec-grid-2">
+<div class="sec-box"><h3>What Claude sees (if consented)</h3><ul><li>Period (<code>YYYY-MM</code>), open record count, and aggregate net ERP-minus-reporting total.</li><li>9 aggregate pattern counts (e.g., duplicate keys, non-USD rows, stale FX candidates, sign-flipped credits) and distinct absent <code>doc_type</code>/<code>entity</code> labels.</li><li>Never raw CSV/Excel files, never invoice/record IDs, never customer names, and never individual rows.</li><li>Every <code>$</code> figure in an optional model-drafted summary is verified against deterministic outputs; any mismatch is automatically discarded.</li></ul></div>
+<div class="sec-box"><h3>Client-hosted zero-egress stack</h3><ul><li><code>app</code> and optional <code>ollama</code> containers attach solely to <code>isolated</code> (<code>internal: true</code>) — zero external route.</li><li>Non-root UID <code>10001</code>, <code>read_only: true</code> root filesystem, <code>cap_drop: [ALL]</code>, and <code>no-new-privileges:true</code>.</li><li>Pinned Nginx gateway listens on <code>127.0.0.1:8080</code> only; workspaces persist on your encrypted host directory.</li></ul></div>
+</div></div>
+</div></section>
+
+<section class="section"><div class="container">
+<div class="section-head"><div><span class="eyebrow">Intake &amp; deliverables</span><h2>What you share.<br>What you keep.</h2></div><p>Data minimization by design: omit personal contact details, tax IDs, and bank account numbers.</p></div>
+<div class="sec-grid-2">
+<div class="sec-box"><h3>Export requirements</h3><ul><li><strong>Formats:</strong> Native CSV or Excel (<code>.xlsx</code>) with sheet selection, <code>skip_rows</code> for title banners, and explicit footer exclusions logged in <code>manifest.json</code>.</li><li><strong>Required fields:</strong> <code>record_id</code>, <code>amount</code>, <code>currency</code> (plus period FX rates if multi-currency).</li><li><strong>Optional fields:</strong> <code>posted_at</code> (unlocks timezone cutoff detector), <code>entity</code>, and <code>doc_type</code> (unlocks filter drift).</li><li><strong>Caps:</strong> 4 MB / 20,000 rows in browser mode; up to 25 MB / 100,000 rows per export via CLI / client-hosted workspace.</li></ul></div>
+<div class="sec-box"><h3>Deliverables &amp; purge proof</h3><ul><li><strong>Findings report:</strong> Standalone <code>findings.html</code> &amp; print-ready <code>findings.pdf</code> (printed locally; zero external PDF services).</li><li><strong>Evidence pack (<code>evidence-pack.zip</code>):</strong> Normalized files, <code>investigation.json</code>, <code>replay.json</code>, owner sign-offs (<code>evidence/review.json</code>), <code>line_map.json</code>, and SHA-256 digests. Raw inputs stay excluded.</li><li><strong>Redacted <code>audit.log</code>:</strong> After <code>purge</code>, retains only workspace ID, 12-char SHA-256 client fingerprint, period, input digests, file count, and UTC timestamp—zero client or reviewer names.</li></ul></div>
+</div>
+<p class="nt-note">Informational summary of technical controls in NorthTrace M3; not legal advice. Confidentiality, data-processing, and retention obligations are governed by the signed NDA, MSA, or SOW between your organization and Signal North.</p>
+</div></section>
+
+<section class="contact-section"><div class="container"><div class="contact-panel"><div><span class="eyebrow">Questions from IT or Finance?</span><h2>Happy to walk your security lead through it.</h2><p>We’ll gladly share our client-hosted Docker Compose bundle and walk through the architecture in a 20-minute call.</p></div><div class="contact-actions"><a class="btn btn-primary" href="/northtrace/#engage">Schedule a walkthrough <span class="arrow" aria-hidden="true">↗</span></a><div class="contact-direct-row"><a class="contact-email-link" href="mailto:hello@signalnorthdata.com?subject=NorthTrace%20security%20review">hello@signalnorthdata.com</a><button class="copy-email-btn" type="button" data-copy-email="hello@signalnorthdata.com">Copy email</button></div><small>Zero-egress client-hosted option available for every Sprint.</small></div></div></div></section>
+</main><footer class="site-footer"><div class="container footer-inner"><div><a class="wordmark" href="/"><svg class="brand-mark" viewBox="0 0 30 34" aria-hidden="true"><path d="M15 2v30M1 17h28M6 8l18 18M24 8 6 26" opacity=".28"/><path class="solid" d="m15 2 6 21-6-4-6 4Z"/><path d="m15 31-6-8 6 4 6-4Z"/></svg>Signal North</a><p class="footer-tagline">Data, Analytics, and AI Advisory</p><div class="footer-links"><a href="/northtrace/">NorthTrace</a><a href="/northtrace/sample-report/">Sample report</a><a href="/northtrace/security/">Security &amp; data handling</a><a href="https://www.linkedin.com/in/zackgregory" rel="noopener">LinkedIn</a></div></div><div class="footer-right"><a href="mailto:hello@signalnorthdata.com">hello@signalnorthdata.com <span class="arrow" aria-hidden="true">↗</span></a><div>© 2026 Signal North. A clearer way forward.</div></div></div></footer></body></html>
