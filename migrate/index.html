@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NorthTrace Migrate — SQL Server to Databricks, Fabric &amp; Snowflake Estimator | Signal North</title>
+<meta name="description" content="Zero-upload SQL Server migration risk scanner and SOW effort estimator for Databricks, Microsoft Fabric, and Snowflake. Analyze .sql, .dacpac, and .zip schemas 100% locally in your browser.">
+<meta name="theme-color" content="#ffffff">
+<meta name="robots" content="index,follow"><link rel="canonical" href="https://www.signalnorthdata.com/migrate/">
+<meta property="og:title" content="NorthTrace Migrate — SQL Server Migration Estimator &amp; SOW Planner"><meta property="og:description" content="Scan SQL Server .sql, .dacpac, and .zip schemas 100% locally in your browser. Get complexity scores, 3-wave migration plans, SOW pricing, and white-label executive PDFs."><meta property="og:type" content="website"><meta property="og:url" content="https://www.signalnorthdata.com/migrate/"><meta property="og:image" content="https://www.signalnorthdata.com/og-northtrace.png">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/fonts.css"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/migrate/migrate.css">
+<script src="/script.js" defer></script><script src="/migrate/engine.js" defer></script><script src="/migrate/app.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "NorthTrace Migrate",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Web Browser (Zero-Upload Client-Side)",
+  "offers": [
+    {"@type": "Offer", "name": "Free SQL Scanner", "price": "0", "priceCurrency": "USD"},
+    {"@type": "Offer", "name": "Single-Project Pro", "price": "79", "priceCurrency": "USD"},
+    {"@type": "Offer", "name": "Consultancy Pro", "price": "199", "priceCurrency": "USD"}
+  ],
+  "creator": {"@type": "Organization", "name": "Signal North", "url": "https://www.signalnorthdata.com/"}
+}
+</script>
+</head><body><a class="skip" href="#main-content">Skip to content</a>
+<header class="site-header"><div class="container header-inner">
+<a class="wordmark" href="/" aria-label="Signal North home"><svg class="brand-mark" viewBox="0 0 30 34" aria-hidden="true"><path d="M15 2v30M1 17h28M6 8l18 18M24 8 6 26" opacity=".28"/><path class="solid" d="m15 2 6 21-6-4-6 4Z"/><path d="m15 31-6-8 6 4 6-4Z"/></svg>Signal North</a>
+<button class="menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false">Menu <span aria-hidden="true">+</span></button>
+<nav class="nav" id="site-navigation" aria-label="Main navigation">
+<a href="/northtrace/">NorthTrace</a><a href="/migrate/" aria-current="page">Migrate Estimator</a><a href="/#blueprint">The Blueprint</a><a href="#pricing">Pricing</a><a class="btn btn-primary" href="/#engage">Let’s talk <span class="arrow" aria-hidden="true">↗</span></a>
+</nav></div></header>
+
+<main id="main-content">
+<div class="container breadcrumb"><a href="/">Signal North</a><span aria-hidden="true">/</span><a href="/northtrace/">NorthTrace</a><span aria-hidden="true">/</span><span>Migrate Estimator</span></div>
+
+<section class="mig-hero"><div class="container"><div class="mig-hero-top">
+  <div>
+    <span class="eyebrow">NorthTrace Migrate · Deterministic Pre-Sales &amp; Architecture Scanner</span>
+    <h1>Scope a SQL Server migration<br><span style="color:var(--blue)">in 30 seconds.</span></h1>
+    <p class="mig-sub">Drop a SQL Server DDL script, <code>.dacpac</code>, or SSDT <code>.zip</code> repo to flag linked servers, cursors, <code>xp_cmdshell</code>, and legacy types—then generate a 3-wave migration plan, SOW cost estimate, and white-label client PDF.</p>
+  </div>
+  <div><span class="privacy-badge">🔒 Zero-Upload · Runs 100% in your browser</span></div>
+</div></div></section>
+
+<section class="mig-app" id="estimator"><div class="container">
+  <div class="mig-shell">
+    <div class="mig-bar">
+      <div class="mig-targets" role="group" aria-label="Target lakehouse platform">
+        <button type="button" class="mig-target-btn" data-target="databricks" aria-pressed="true">Databricks</button>
+        <button type="button" class="mig-target-btn" data-target="fabric" aria-pressed="false">Microsoft Fabric</button>
+        <button type="button" class="mig-target-btn" data-target="snowflake" aria-pressed="false">Snowflake</button>
+      </div>
+      <div class="mig-bar-right">
+        <span id="pro-status-badge" class="pro-badge">FREE TIER</span>
+        <button type="button" class="mig-btn-sm is-primary" data-load-demo>Load 15-Object Demo ERP →</button>
+      </div>
+    </div>
+
+    <div class="mig-input-grid">
+      <div class="mig-drop" id="mig-drop">
+        <strong>Drop your SQL Server schema file here</strong>
+        <p>Zero table data required. Every parse, score, and export runs locally on your machine.</p>
+        <input type="file" id="mig-file" accept=".sql,.txt,.dacpac,.zip">
+        <button type="button" class="btn btn-primary" id="mig-browse">Choose .sql, .dacpac, or .zip</button>
+        <div class="mig-drop-meta">
+          <span class="mig-chip">.sql (Free)</span>
+          <span class="mig-chip is-pro">.dacpac (Pro)</span>
+          <span class="mig-chip is-pro">Multi-file .zip (Pro)</span>
+        </div>
+      </div>
+
+      <div class="mig-paste">
+        <label for="mig-sql-paste"><span>Or paste T-SQL DDL directly</span><span class="label">Free · Instant</span></label>
+        <textarea id="mig-sql-paste" placeholder="CREATE PROCEDURE dbo.usp_SyncOrders AS&#10;BEGIN&#10;  EXEC xp_cmdshell 'bcp ...';&#10;END&#10;GO"></textarea>
+        <div class="mig-paste-foot">
+          <small style="color:var(--muted);font-size:12.5px">16 T-SQL risk rules · 10 data-type checks</small>
+          <button type="button" class="mig-btn-sm is-primary" id="mig-run-paste">Scan Pasted SQL →</button>
+        </div>
+      </div>
+    </div>
+    <div id="mig-status" class="mig-status" role="status" aria-live="polite"></div>
+
+    <div id="mig-results" class="mig-results" hidden>
+      <div class="mig-kpis">
+        <div class="mig-kpi"><span>Objects Scanned</span><strong id="kpi-objects">0</strong><small id="kpi-objects-sub">—</small></div>
+        <div class="mig-kpi"><span>Complexity Index</span><strong id="kpi-complexity">0/100</strong><small id="kpi-complexity-sub">—</small></div>
+        <div class="mig-kpi is-warn"><span>High-Risk Blockers</span><strong id="kpi-high">0</strong><small id="kpi-high-sub">—</small></div>
+        <div class="mig-kpi is-good"><span>Heuristic Effort</span><strong id="kpi-hours">0 hrs</strong><small id="kpi-hours-sub">—</small></div>
+      </div>
+
+      <div class="mig-tabs" role="tablist" aria-label="Assessment views">
+        <button type="button" class="mig-tab" role="tab" data-mig-tab="overview" aria-selected="true">Risks &amp; Object Inspector</button>
+        <button type="button" class="mig-tab" role="tab" data-mig-tab="waves" aria-selected="false">3-Wave Migration Plan <span class="pro-badge">PRO</span></button>
+        <button type="button" class="mig-tab" role="tab" data-mig-tab="sow" aria-selected="false">SOW Cost &amp; White-Label PDF <span class="pro-badge">PRO</span></button>
+      </div>
+
+      <!-- Tab 1: Free Overview & Inspector -->
+      <div class="mig-pane" data-mig-pane="overview">
+        <div class="mig-two-col">
+          <div class="mig-panel"><h3>T-SQL Code Risk Flags</h3><div id="risk-flags-list" class="risk-list"></div></div>
+          <div class="mig-panel"><h3>Legacy Column Type Risks</h3><div id="type-risks-list" class="risk-list"></div></div>
+        </div>
+        <div class="mig-panel">
+          <h3>Object Inventory &amp; SQL Evidence</h3>
+          <div class="obj-controls">
+            <input type="search" id="obj-search" placeholder="Filter by object name, type, or risk flag…">
+            <div class="tier-filters" role="group" aria-label="Filter by complexity tier">
+              <button type="button" class="tier-pill" data-tier-filter="All" aria-pressed="true">All</button>
+              <button type="button" class="tier-pill" data-tier-filter="High" aria-pressed="false">High</button>
+              <button type="button" class="tier-pill" data-tier-filter="Medium" aria-pressed="false">Medium</button>
+              <button type="button" class="tier-pill" data-tier-filter="Low" aria-pressed="false">Low</button>
+            </div>
+          </div>
+          <div id="objects-list" class="obj-list"></div>
+        </div>
+      </div>
+
+      <!-- Tab 2: Pro Wave Planner -->
+      <div class="mig-pane" data-mig-pane="waves" hidden>
+        <div class="pro-gate" data-pro-gate>
+          <div><h3>Unlock the 3-Wave Dependency Planner</h3><p>Automatically sequence your client’s schema into Foundation, Core Logic, and High-Risk Blocker waves—plus scan full <code>.dacpac</code> and multi-file <code>.zip</code> repos.</p></div>
+          <div class="pro-gate-actions"><a class="btn btn-primary" href="#pricing">Get Pro License →</a><button type="button" class="btn btn-secondary" data-load-demo>Preview on Demo Schema</button></div>
+        </div>
+        <div data-pro-content hidden>
+          <div id="waves-grid" class="wave-grid"></div>
+        </div>
+      </div>
+
+      <!-- Tab 3: Pro SOW Cost Modeler & White-Label PDF -->
+      <div class="mig-pane" data-mig-pane="sow" hidden>
+        <div class="pro-gate" data-pro-gate>
+          <div><h3>Unlock SOW Cost Modeling &amp; White-Label PDF Reports</h3><p>Turn this scan into a client-ready executive PDF branded with your consulting firm’s name, fixed-fee pricing range, and a full CSV/JSON backlog for Jira or Linear.</p></div>
+          <div class="pro-gate-actions"><a class="btn btn-primary" href="#pricing">Get Pro License →</a><button type="button" class="btn btn-secondary" data-load-demo>Preview on Demo Schema</button></div>
+        </div>
+        <div data-pro-content hidden>
+          <div class="sow-grid">
+            <div class="mig-panel">
+              <h3>White-Label &amp; Rate Assumptions</h3>
+              <div class="sow-inputs">
+                <div class="field"><label for="sow-firm">Your Firm Name</label><input id="sow-firm" type="text" value="Signal North"></div>
+                <div class="field"><label for="sow-client">Client / Project Name</label><input id="sow-client" type="text" value="Mid-Market ERP Modernization"></div>
+                <div class="field"><label for="sow-rate">Blended Hourly Rate ($)</label><input id="sow-rate" type="number" min="50" max="600" step="5" value="175"></div>
+                <div class="field"><label for="sow-engineers">Dedicated Engineers</label><input id="sow-engineers" type="number" min="1" max="12" value="2"></div>
+                <div class="field"><label for="sow-util">Billable Hrs / Eng / Week</label><input id="sow-util" type="number" min="10" max="45" value="32"></div>
+                <div class="field"><label for="sow-contingency">Contingency Buffer (%)</label><input id="sow-contingency" type="number" min="0" max="60" step="5" value="20"></div>
+              </div>
+              <div class="export-row">
+                <button type="button" class="btn btn-primary" id="export-pdf">Print / Save White-Label PDF ↗</button>
+                <button type="button" class="btn btn-secondary" id="export-html">Download HTML Report ↓</button>
+                <button type="button" class="btn btn-secondary" id="export-csv">Export CSV Backlog ↓</button>
+                <button type="button" class="btn btn-secondary" id="export-json">Export JSON ↓</button>
+              </div>
+            </div>
+            <div class="sow-output-box">
+              <span class="label">Estimated Fixed-Scope SOW Range</span>
+              <div id="sow-range" class="sow-price-range">$0 – $0</div>
+              <p id="sow-target-note">—</p>
+              <div class="sow-breakdown">
+                <div><span>Baseline conversion effort</span><strong id="sow-base-hrs">0 hrs</strong></div>
+                <div><span>Risk contingency buffer</span><strong id="sow-cont-hrs">+0 hrs</strong></div>
+                <div><span>Total scoped hours</span><strong id="sow-total-hrs">0 hrs</strong></div>
+                <div><span>Estimated delivery timeline</span><strong id="sow-weeks">1 week</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- License Key Activation Bar -->
+  <div class="license-bar">
+    <div><strong style="font-size:15px">Already have a NorthTrace Migrate Pro license key?</strong><div id="pro-key-msg" style="font-size:13px;color:var(--muted);margin-top:2px">Unlocks .dacpac, multi-file .zip, 3-Wave Planner, SOW Modeler, and White-Label PDFs locally.</div></div>
+    <form id="pro-key-form" class="license-form">
+      <input id="pro-key-input" type="text" placeholder="NTM-PRO-XXXX-XXXX" aria-label="Pro license key">
+      <button type="submit" class="mig-btn-sm is-primary">Activate Pro</button>
+    </form>
+  </div>
+</div></section>
+
+<section class="section" id="pricing"><div class="container">
+  <div class="section-head"><div><span class="eyebrow">Simple, high-ROI pricing</span><h2>Save 15 hours on your<br>very first pre-sales SOW.</h2></div><p>Zero server uploads, zero database credentials, and zero per-row fees. Built for data consultancies, SI architects, and Heads of Data.</p></div>
+  <div class="mig-pricing">
+    <article class="service-card">
+      <span class="eyebrow">Free</span>
+      <h3>SQL Scanner</h3>
+      <p>Instant deterministic risk &amp; complexity scan for single SQL Server DDL scripts.</p>
+      <div class="price">$0 <small>forever</small></div>
+      <p class="terms">• Single <code>.sql</code> upload or paste<br>• Databricks, Fabric &amp; Snowflake rules<br>• 16 T-SQL + 10 column-type detectors<br>• Interactive object SQL inspector</p>
+      <a class="text-link" href="#estimator">Start scanning free <span class="arrow" aria-hidden="true">↑</span></a>
+    </article>
+    <article class="service-card featured">
+      <span class="badge">Most popular for agencies</span>
+      <span class="eyebrow">Consultancy Pro</span>
+      <h3>Agency &amp; Architect</h3>
+      <p>Everything a consulting firm or enterprise architect needs to scope unlimited client migrations.</p>
+      <div class="price">$199 <small>/ month</small></div>
+      <p class="terms">• Native <code>.dacpac</code> &amp; multi-file <code>.zip</code> repos<br>• 3-Wave Dependency Migration Planner<br>• Interactive SOW Cost &amp; Timeline Modeler<br>• White-Label Executive PDF/HTML + CSV/JSON</p>
+      <a class="btn btn-primary" data-checkout="consultancy" href="/#engage" style="margin-top:24px">Get Consultancy Pro <span class="arrow" aria-hidden="true">↗</span></a>
+    </article>
+    <article class="service-card">
+      <span class="eyebrow">One-time pass</span>
+      <h3>Single-Project Pro</h3>
+      <p>Scoping one internal SQL Server modernization for your own leadership team?</p>
+      <div class="price">$79 <small>one-time</small></div>
+      <p class="terms">• All Pro features unlocked for one project<br>• Full <code>.dacpac</code> &amp; <code>.zip</code> ingestion<br>• Branded PDF/HTML executive readout<br>• Jira/Linear-ready CSV object backlog</p>
+      <a class="btn btn-secondary" data-checkout="single" href="/#engage" style="margin-top:24px">Buy Single-Project Pass <span class="arrow" aria-hidden="true">↗</span></a>
+    </article>
+  </div>
+</div></section>
+</main>
+
+<footer class="site-footer"><div class="container footer-inner"><div><a class="wordmark" href="/"><svg class="brand-mark" viewBox="0 0 30 34" aria-hidden="true"><path d="M15 2v30M1 17h28M6 8l18 18M24 8 6 26" opacity=".28"/><path class="solid" d="m15 2 6 21-6-4-6 4Z"/><path d="m15 31-6-8 6 4 6-4Z"/></svg>Signal North</a><p class="footer-tagline">Data, Analytics, and AI Advisory</p><div class="footer-links"><a href="/northtrace/">NorthTrace</a><a href="/migrate/">Migrate Estimator</a><a href="/northtrace/security/">Security</a><a href="https://zackgregory.com/" rel="noopener">Zack Gregory</a></div></div><div class="footer-right"><a href="mailto:hello@signalnorthdata.com">hello@signalnorthdata.com <span class="arrow" aria-hidden="true">↗</span></a><div>© 2026 Signal North. A clearer way forward.</div></div></div></footer>
+</body></html>
